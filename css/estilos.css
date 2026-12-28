@@ -61,7 +61,7 @@ main { min-height: 60vh; }
 .menu-boton { display: none; margin-left: auto; background: none; border: 0; width: 44px; height: 44px; padding: 10px; cursor: pointer; }
 .menu-boton span { display: block; height: 2px; background: var(--crema); margin: 6px 0; border-radius: 2px; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .menu-boton { display: block; }
   .encabezado-acciones { order: 2; }
   .menu { position: absolute; left: 0; right: 0; top: 100%; background: var(--verde); display: none; padding: .5rem 1.25rem 1.25rem; box-shadow: 0 10px 20px rgba(0,0,0,.15); }
@@ -403,3 +403,12 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
 }
 .doble.formulario { grid-template-columns: 1fr 1fr; }
 @media (max-width: 640px) { .doble.formulario { grid-template-columns: 1fr; } }
+
+/* recetas del mundo */
+.fuentes { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.fuentes button { border: 2px solid var(--verde); background: transparent; color: var(--verde); border-radius: 999px; padding: .55rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; }
+.fuentes button[aria-selected="true"] { background: var(--verde); color: var(--crema); }
+.fuentes small { display: block; font-weight: 400; font-size: .72rem; opacity: .8; }
+#mundo-chips { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0 0; }
+#mundo-chips button { cursor: pointer; border: 1px solid var(--borde); font: inherit; font-size: .8rem; }
+.traductor-estado { font-size: .85rem; color: var(--gris); background: var(--crema); border-radius: var(--radio-chico); padding: .6rem .9rem; margin-top: 1rem; }

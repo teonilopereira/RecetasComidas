@@ -74,7 +74,9 @@
     if (!incluirOcultas) lista = lista.filter(r => !r.oculta);
     return lista;
   }
-  const porId = id => todas(true).find(r => r.id === id);
+  const porId = id => todas(true).find(r => r.id === id) || (store.get('externas', {})[id] ? prepararReceta(store.get('externas', {})[id]) : undefined);
+  const esExterna = id => /^(mealdb|cocktaildb|spoon)-/.test(id || '');
+  const urlSegura = u => /^https?:\/\//i.test(u || '') ? u : '';
 
   /* ---------- cantidades ---------- */
   function formatoCantidad(n, u) {
@@ -141,10 +143,10 @@
         '<div class="tarjeta-cuerpo">' +
           '<div class="tarjeta-meta"><span class="chip chip-' + r.nivel + '">' + NIVELES[r.nivel].nombre + '</span>' +
             (r.alcohol ? '<span class="chip chip-18">18+</span>' : '') +
-            (r.nueva ? '<span class="chip chip-nueva">Nueva</span>' : '') + '</div>' +
+            (r.nueva ? '<span class="chip chip-nueva">Nueva</span>' : '') + (r.externa ? '<span class="chip chip-tag">' + esc(r.fuente) + '</span>' : '') + '</div>' +
           '<h3>' + esc(r.titulo) + '</h3>' +
           '<p>' + esc(r.desc || '') + '</p>' +
-          '<div class="tarjeta-datos"><span title="Tiempo total">⏱ ' + minutos(total(r)) + '</span><span>🍽 ' + r.porciones + ' ' + esc(r.unidad) + '</span></div>' +
+          '<div class="tarjeta-datos"><span title="Tiempo total">⏱ ' + (total(r) ? minutos(total(r)) + (r.tiempoEstimado ? ' aprox.' : '') : 'Sin dato') + '</span><span>🍽 ' + r.porciones + ' ' + esc(r.unidad) + '</span></div>' +
         '</div>' +
       '</a>' +
       '<button class="btn-fav' + (fav ? ' activo' : '') + '" data-fav="' + esc(r.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Quitar de favoritos' : 'Guardar en favoritos') + '">' + (fav ? '♥' : '♡') + '</button>' +
@@ -197,7 +199,7 @@
   /* ---------- encabezado y pie ---------- */
   const NAV = [
     ['index.html', 'Inicio'], ['recetas.html', 'Recetas'], ['cocina.html', 'Cocina'], ['bebidas.html', 'Bebidas'],
-    ['postres.html', 'Postres'], ['cocteles.html', 'Cócteles'], ['niveles.html', 'Por nivel'], ['con-lo-que-tenes.html', 'Con lo que tenés']
+    ['postres.html', 'Postres'], ['cocteles.html', 'Cócteles'], ['mundo.html', 'Del mundo'], ['niveles.html', 'Por nivel'], ['con-lo-que-tenes.html', 'Con lo que tenés']
   ];
   function encabezado() {
     const actual = (location.pathname.split('/').pop() || 'index.html');
@@ -226,7 +228,7 @@
       '<div><a class="logo logo-claro" href="index.html"><span class="logo-marca" aria-hidden="true">S</span><span>Sabor <em>en</em> Casa</span></a>' +
       '<p>Tu recetario para aprender a cocinar paso a paso.</p></div>' +
       '<div><h3>Recetas</h3><ul><li><a href="cocina.html">Cocina</a></li><li><a href="bebidas.html">Bebidas</a></li><li><a href="postres.html">Postres</a></li><li><a href="cocteles.html">Cócteles</a></li></ul></div>' +
-      '<div><h3>Herramientas</h3><ul><li><a href="con-lo-que-tenes.html">Cociná con lo que tenés</a></li><li><a href="niveles.html">Recetas por nivel</a></li><li><a href="favoritos.html">Favoritos y lista de compras</a></li></ul></div>' +
+      '<div><h3>Herramientas</h3><ul><li><a href="mundo.html">Recetas del mundo</a></li><li><a href="con-lo-que-tenes.html">Cociná con lo que tenés</a></li><li><a href="niveles.html">Recetas por nivel</a></li><li><a href="favoritos.html">Favoritos y lista de compras</a></li></ul></div>' +
       '<div><h3>Sitio</h3><ul><li><a href="contacto.html">Contacto y sugerencias</a></li><li><a href="admin.html">Panel de recetas</a></li><li><a href="privacidad.html">Privacidad y uso</a></li></ul></div>' +
       '</div><div class="contenedor pie-legal"><p>Uso personal. Tus favoritos, listas y notas se guardan solo en este navegador.</p>' +
       '<p>Beber con moderación. Prohibida la venta de alcohol a menores de 18 años.</p></div>';
@@ -235,6 +237,6 @@
 
   document.addEventListener('DOMContentLoaded', () => { encabezado(); pie(); });
 
-  window.Sabor = { CATS, NIVELES, TAGS, OCASIONES, store, norm, esc, qs, qsa, param, minutos, total, activo, todas, porId, prepararReceta,
+  window.Sabor = { CATS, NIVELES, TAGS, OCASIONES, store, norm, esc, qs, qsa, param, minutos, total, activo, todas, porId, esExterna, urlSegura, prepararReceta,
     formatoCantidad, textoIngrediente, textoPlano, favs, registrarVista, agregarALista, tarjeta, imagenHTML, aviso, pedirEdad, mayorDeEdad };
 })();

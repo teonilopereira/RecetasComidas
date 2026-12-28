@@ -52,6 +52,31 @@ document.addEventListener('DOMContentLoaded', () => {
     S.qs('#res-faltan').innerHTML = faltan.slice(0, 12).map(bloque).join('') || '<p class="pequeno" style="grid-column:1/-1">Sin resultados por ahora.</p>';
     S.qs('#cant-todo').textContent = todo.length;
     S.qs('#cant-faltan').textContent = faltan.length;
+    mundo();
+  }
+
+  /* recetas del mundo con esos ingredientes (Spoonacular si hay clave, si no TheMealDB) */
+  let tMundo, nMundo = 0;
+  function mundo() {
+    const caja = S.qs('#res-mundo'), nota = S.qs('#nota-mundo');
+    if (!caja || !S.Mundo) return;
+    clearTimeout(tMundo);
+    if (!mios.length) { caja.innerHTML = ''; nota.textContent = 'Sumá ingredientes para buscar también en recetas del mundo.'; return; }
+    nota.textContent = 'Buscando…';
+    tMundo = setTimeout(async () => {
+      const n = ++nMundo;
+      try {
+        const r = await S.Mundo.API.conIngredientes(mios.slice());
+        if (n !== nMundo) return;
+        nota.textContent = r.fuente === 'Spoonacular' ? 'Desde Spoonacular, ordenadas por las que menos compras necesitan.' :
+          'Desde TheMealDB, que busca por un ingrediente principal por vez: recetas con ' + r.ingrediente + '. Con una clave de Spoonacular en Preferencias se combinan todos tus ingredientes.';
+        caja.innerHTML = r.items.map(S.Mundo.tarjetaExterna).join('') || '<p class="pequeno" style="grid-column:1/-1">No hay resultados para esos ingredientes.</p>';
+        await S.Mundo.API.traducirTitulos(r.items);
+        if (n === nMundo) caja.innerHTML = r.items.map(S.Mundo.tarjetaExterna).join('');
+      } catch (e) {
+        if (n === nMundo) nota.textContent = e.cupo ? 'Se usó el cupo gratis de Spoonacular de hoy.' : e.clave ? 'Spoonacular no aceptó la clave: revisala en Preferencias.' : 'No pudimos conectarnos con las recetas del mundo.';
+      }
+    }, 700);
   }
 
   function sumar(txt) {

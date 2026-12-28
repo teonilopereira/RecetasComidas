@@ -2,11 +2,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   const S = window.Sabor;
   const main = S.qs('#principal');
-  const r = S.porId(S.param('id') || '');
-  if (!r) {
-    main.innerHTML = '<div class="contenedor seccion"><div class="vacio"><div class="vacio-icono">🍽</div><h1>No encontramos esa receta</h1><a class="btn btn-primario" href="recetas.html">Elegir una receta</a></div></div>';
-    return;
-  }
+  const idPedido = S.param('id') || '';
+  let r = S.porId(idPedido);
+  const noEncontrada = () => { main.innerHTML = '<div class="contenedor seccion"><div class="vacio"><div class="vacio-icono">🍽</div><h1>No encontramos esa receta</h1><a class="btn btn-primario" href="recetas.html">Elegir una receta</a></div></div>'; };
 
   function iniciar() {
     document.title = 'Cocinando: ' + r.titulo + ' · Sabor en Casa';
@@ -64,8 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
         '<div class="modo-grilla"><div>' +
           '<div class="porciones-control" role="group" aria-label="Ajustar porciones"><button type="button" id="menos" aria-label="Menos porciones">−</button><output>' + porciones + ' ' + S.esc(r.unidad) + '</output><button type="button" id="mas" aria-label="Más porciones">+</button></div>' +
           '<ul class="lista-ing">' + html + '</ul></div>' +
-          '<div class="panel" style="margin:0"><h3 class="mini-titulo">Vas a necesitar</h3><ul class="utensilios">' + r.utensilios.map(u => '<li>' + S.esc(u) + '</li>').join('') + '</ul>' +
-          '<p class="pequeno" style="margin-top:1rem">Tiempo total estimado: <strong>' + S.minutos(S.total(r)) + '</strong>' + (r.reposo ? ', con ' + S.minutos(r.reposo) + ' de reposo o frío.' : '.') + '</p></div>' +
+          '<div class="panel" style="margin:0">' + (r.utensilios.length ? '<h3 class="mini-titulo">Vas a necesitar</h3><ul class="utensilios">' + r.utensilios.map(u => '<li>' + S.esc(u) + '</li>').join('') + '</ul>' : '<h3 class="mini-titulo">Antes de empezar</h3><p class="pequeno">Leé todos los pasos una vez y tené a mano lo que vas a usar.</p>') +
+          (S.total(r) ? '<p class="pequeno" style="margin-top:1rem">Tiempo total estimado: <strong>' + S.minutos(S.total(r)) + '</strong>' + (r.reposo ? ', con ' + S.minutos(r.reposo) + ' de reposo o frío.' : '.') + '</p>' : '') + '</div>' +
         '</div></div>';
     }
 
@@ -181,6 +179,13 @@ document.addEventListener('DOMContentLoaded', () => {
     pintar();
   }
 
-  if (r.alcohol) S.pedirEdad(iniciar, () => { location.href = 'cocteles.html?sinalcohol=1'; });
-  else iniciar();
+  function arrancar() {
+    if (!r) { noEncontrada(); return; }
+    if (r.alcohol) S.pedirEdad(iniciar, () => { location.href = 'cocteles.html?sinalcohol=1'; });
+    else iniciar();
+  }
+  if (S.esExterna(idPedido) && !r && S.Mundo) {
+    main.innerHTML = '<div class="contenedor seccion"><div class="vacio" role="status"><p><strong>Trayendo la receta…</strong></p></div></div>';
+    S.Mundo.API.cargar(idPedido).then(x => { if (x) r = S.prepararReceta(x); arrancar(); }).catch(noEncontrada);
+  } else arrancar();
 });

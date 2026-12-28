@@ -17,6 +17,7 @@ Todo lo que guardás (favoritos, lista de compras, historial, notas y recetas pr
 | `index.html` | Portada con “Cociná algo delicioso hoy”, buscador, categorías, destacadas, novedades y recetas por nivel |
 | `recetas.html` | Catálogo completo con buscador, filtros (categoría, subcategoría, nivel, tiempo, ocasión, alimentación, ingredientes que querés o no querés, porciones) y orden |
 | `cocina.html`, `bebidas.html`, `postres.html`, `cocteles.html` | Cada categoría con sus subcategorías. Cócteles pide confirmar 18+ y separa las opciones sin alcohol |
+| `mundo.html` | Recetas del mundo de TheMealDB, TheCocktailDB y Spoonacular, buscadas en español y traducidas |
 | `niveles.html` | Recetas fáciles, intermedias y difíciles, con el criterio de cada nivel |
 | `receta.html?id=…` | Ficha completa: tiempos separados, porciones ajustables, ingredientes, utensilios, pasos, consejos, sustituciones, errores frecuentes, conservación, seguridad, notas y relacionadas |
 | `modo-cocina.html?id=…` | Un paso por pantalla, progreso en %, temporizadores con aviso sonoro, casillas de ingredientes y pasos, ajuste de porciones y pantalla siempre encendida si el navegador lo permite |
@@ -25,6 +26,25 @@ Todo lo que guardás (favoritos, lista de compras, historial, notas y recetas pr
 | `contacto.html` | Consultas, sugerencias y reportes, guardados en el navegador |
 | `admin.html` | Panel para crear, editar, publicar o despublicar, destacar y eliminar recetas, con resumen de visitas |
 | `privacidad.html` | Qué se guarda y cómo |
+
+## Recetas del mundo
+
+`mundo.html` busca en tres servicios gratuitos y pasa cada receta al formato del sitio, así funcionan la ficha, las porciones, el modo cocina y los favoritos.
+
+| Servicio | Qué trae | Qué necesita |
+| --- | --- | --- |
+| [TheMealDB](https://www.themealdb.com) | Comidas y postres con foto | Nada: usa la clave pública de prueba, pensada para proyectos personales |
+| [TheCocktailDB](https://www.thecocktaildb.com) | Tragos con y sin alcohol | Nada. Algunos tragos ya traen los pasos en español |
+| [Spoonacular](https://spoonacular.com/food-api) | Recetas con tiempos, porciones y búsqueda por varios ingredientes | Una clave gratis (hay que crear cuenta). El plan gratis da 50 puntos por día |
+
+Las tres devuelven las recetas en inglés. La traducción al español es gratis y sale de:
+
+1. **El traductor integrado de Chrome** (Chrome 138 o más nuevo en la computadora): funciona en tu equipo y no tiene límite.
+2. **MyMemory**, si el navegador no trae traductor: no pide cuenta, pero tiene un límite de unos 5000 caracteres por día, que alcanza para 2 o 3 recetas.
+
+Lo traducido queda guardado en el navegador, así cada receta se traduce una sola vez. La dificultad y el tiempo de estas recetas son estimados, porque las fuentes no los indican.
+
+La clave de Spoonacular se carga en **Favoritos → Preferencias** y queda solo en tu navegador. **No la pongas en el código**: este repositorio es público.
 
 ## Agregar recetas
 
@@ -39,6 +59,7 @@ index.html, recetas.html, … páginas
 css/estilos.css           estilos y diseño adaptable
 js/data.js                las 30 recetas de base
 js/app.js                 encabezado, pie, tarjetas, favoritos, 18+ y utilidades
+js/mundo-api.js           conexión con TheMealDB, TheCocktailDB, Spoonacular y la traducción
 js/*.js                   la lógica de cada página
 images/                   tus fotos
 icons/                    ícono del sitio

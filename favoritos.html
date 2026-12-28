@@ -62,6 +62,10 @@
         <div class="campo"><label for="p-nivel">Tu nivel en la cocina</label>
           <select id="p-nivel"><option value="">Prefiero no decir</option><option value="facil">Recién empiezo</option><option value="intermedia">Me defiendo</option><option value="dificil">Me animo a todo</option></select></div>
         <div class="campo"><label for="p-evitar">Ingredientes que preferís evitar</label><input type="text" id="p-evitar" placeholder="Ej.: nueces, picante"><p class="ayuda">Solo como recordatorio para vos.</p></div>
+        <div class="campo"><label for="p-spoon">Clave de Spoonacular (opcional)</label><input type="password" id="p-spoon" autocomplete="off" placeholder="Pegá tu clave gratuita"><p class="ayuda">Se consigue gratis creando una cuenta en <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener noreferrer">spoonacular.com</a>. Queda solo en este navegador y no se incluye en la copia de datos.</p></div>
+        <div class="campo"><label for="p-traductor">Traducción de recetas del mundo</label>
+          <select id="p-traductor"><option value="auto">Automática: Chrome si está, si no MyMemory</option><option value="chrome">Solo el traductor de Chrome</option><option value="mymemory">Solo MyMemory</option><option value="nunca">No traducir (dejar en inglés)</option></select>
+          <p class="ayuda">El traductor de Chrome funciona en tu equipo y no tiene límite. MyMemory es gratis con un límite diario.</p></div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-primario" type="submit">Guardar</button><a class="btn btn-secundario" id="ir-pref" href="recetas.html" hidden>Ver recetas de mi nivel</a></div>
       </form>
       <h3 class="mini-titulo" style="margin-top:2rem">Copia de tus datos</h3>

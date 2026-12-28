@@ -81,9 +81,11 @@ document.addEventListener('DOMContentLoaded', () => {
   S.qs('#p-nombre').value = pref.nombre || '';
   S.qs('#p-nivel').value = pref.nivel || '';
   S.qs('#p-evitar').value = pref.evitar || '';
+  S.qs('#p-spoon').value = pref.spoonKey || '';
+  S.qs('#p-traductor').value = pref.traductor || 'auto';
   S.qs('#form-perfil').addEventListener('submit', e => {
     e.preventDefault();
-    S.store.set('perfil', { nombre: S.qs('#p-nombre').value.trim(), nivel: S.qs('#p-nivel').value, evitar: S.qs('#p-evitar').value.trim() });
+    S.store.set('perfil', Object.assign({}, S.store.get('perfil', {}), { nombre: S.qs('#p-nombre').value.trim(), nivel: S.qs('#p-nivel').value, evitar: S.qs('#p-evitar').value.trim(), spoonKey: S.qs('#p-spoon').value.trim(), traductor: S.qs('#p-traductor').value }));
     S.aviso('Preferencias guardadas'); saludo();
   });
   function saludo() {
@@ -98,6 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
   S.qs('#exportar').addEventListener('click', () => {
     const datos = {};
     Object.keys(localStorage).filter(k => k.startsWith('sabor_')).forEach(k => datos[k] = localStorage.getItem(k));
+    // la clave de Spoonacular no viaja en la copia
+    if (datos.sabor_perfil) { try { const p = JSON.parse(datos.sabor_perfil); delete p.spoonKey; datos.sabor_perfil = JSON.stringify(p); } catch (e) {} }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' }));
     a.download = 'sabor-en-casa-mis-datos.json'; a.click();
@@ -106,7 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const file = e.target.files[0]; if (!file) return;
     file.text().then(t => {
       const d = JSON.parse(t);
+      const clave = (S.store.get('perfil', {}).spoonKey) || '';
       Object.entries(d).forEach(([k, v]) => { if (k.startsWith('sabor_')) localStorage.setItem(k, v); });
+      if (clave) S.store.set('perfil', Object.assign({}, S.store.get('perfil', {}), { spoonKey: clave }));
       S.aviso('Datos importados'); setTimeout(() => location.reload(), 600);
     }).catch(() => S.aviso('El archivo no es válido'));
   });
