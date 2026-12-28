@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cócteles · Sabor en Casa</title>
+  <meta name="description" content="Cócteles clásicos, tragos tropicales, aperitivos y alternativas sin alcohol.">
+  <meta name="theme-color" content="#253B2E">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-cat="cocteles">
+<main id="principal">
+
+<noscript><div class="contenedor seccion"><p>Para usar Sabor en Casa necesitás tener JavaScript activado en el navegador.</p></div></noscript>
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ubicación"><a href="index.html">Inicio</a> › Cócteles</nav>
+    <div class="cabecera-cat"><span class=cat-emoji aria-hidden=true>🍸</span><div><h1>Cócteles</h1><p>Cócteles clásicos, tragos tropicales, aperitivos y alternativas sin alcohol.</p></div></div>
+  </div>
+</section>
+<div class="contenedor catalogo">
+  <aside class="filtros" id="filtros" aria-label="Filtros"></aside>
+  <section aria-label="Resultados">
+    <div class="aviso-18"><strong>Sección 18+.</strong> Las recetas con alcohol son solo para mayores de 18 años. Beber con moderación. Si vas a manejar, no tomes.</div>
+    <div class="subcats" id="subcats"></div>
+    <div class="catalogo-barra">
+      <div class="buscar-linea"><label for="buscar" class="visualmente-oculto">Buscar</label><input type="search" id="buscar" placeholder="Buscar por nombre o ingrediente"></div>
+      <button type="button" class="btn btn-secundario btn-chico boton-filtros">☰ Filtros</button>
+      <label for="orden" class="visualmente-oculto">Ordenar</label>
+      <select id="orden">
+        <option value="relevancia">Destacadas primero</option>
+        <option value="rapidas">Más rápidas</option>
+        <option value="facil">De más fácil a más difícil</option>
+        <option value="dificil">De más difícil a más fácil</option>
+        <option value="nombre">Por nombre</option>
+      </select>
+    </div>
+    <p class="resultado-cant" id="cantidad" aria-live="polite"></p>
+    <div class="grilla" id="resultados"></div>
+  </section>
+</div>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>

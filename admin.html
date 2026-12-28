@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de recetas · Sabor en Casa</title>
+  <meta name="description" content="Crear, editar, publicar y organizar recetas.">
+  <meta name="theme-color" content="#253B2E">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main id="principal">
+
+<noscript><div class="contenedor seccion"><p>Para usar Sabor en Casa necesitás tener JavaScript activado en el navegador.</p></div></noscript>
+<section class="cabecera-pagina"><div class="contenedor">
+  <nav class="migas" aria-label="Ubicación"><a href="index.html">Inicio</a> › Panel</nav>
+  <h1>Panel de recetas</h1>
+  <p>Creá y editá recetas, despublicá las que no quieras ver y elegí cuáles destacar en la portada. Los cambios se guardan en este navegador; descargá una copia para no perderlos.</p>
+</div></section>
+<div class="contenedor seccion">
+  <div class="metricas">
+    <div class="metrica"><strong id="m-total">0</strong><span>recetas en total</span></div>
+    <div class="metrica"><strong id="m-propias">0</strong><span>creadas o editadas por vos</span></div>
+    <div class="metrica"><strong id="m-ocultas">0</strong><span>despublicadas</span></div>
+    <div class="metrica"><strong id="m-favs">0</strong><span>en favoritos</span></div>
+  </div>
+  <div class="columnas-3" style="grid-template-columns:1fr 1fr;margin-bottom:1.5rem">
+    <div class="panel" style="margin:0"><h2>Más vistas</h2><p class="pequeno">Visitas registradas en este navegador.</p><div id="top"></div></div>
+    <div class="panel" style="margin:0"><h2>Recetas por categoría</h2><div id="por-cat"></div></div>
+  </div>
+
+  <div class="panel">
+    <div class="seccion-titulo" style="margin-bottom:1rem"><h2>Recetas</h2>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-dorado btn-chico" id="nueva" type="button">+ Nueva receta</button>
+        <button class="btn btn-secundario btn-chico" id="exportar" type="button">Descargar copia</button>
+        <label class="btn btn-secundario btn-chico">Cargar copia<input type="file" id="importar" accept="application/json" hidden></label>
+      </div>
+    </div>
+    <div class="doble formulario" style="margin-bottom:1rem">
+      <div class="campo"><label for="buscar-admin" class="visualmente-oculto">Buscar</label><input type="search" id="buscar-admin" placeholder="Buscar por nombre"></div>
+      <div class="campo"><label for="cat-admin" class="visualmente-oculto">Categoría</label><select id="cat-admin"><option value="">Todas las categorías</option><option value="cocina">Cocina</option><option value="bebidas">Bebidas</option><option value="postres">Postres</option><option value="cocteles">Cócteles</option></select></div>
+    </div>
+    <div class="tabla-envoltura"><table class="tabla"><thead><tr><th>Receta</th><th>Categoría</th><th>Nivel</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tabla-recetas"></tbody></table></div>
+  </div>
+
+  <div class="panel" id="editor" hidden>
+    <h2 id="t-form">Nueva receta</h2>
+    <form id="form-receta" class="formulario" novalidate>
+      <input type="hidden" id="r-id">
+      <div class="doble">
+        <div class="campo"><label for="r-titulo">Nombre</label><input type="text" id="r-titulo" maxlength="80"><p class="error">Escribí un nombre de al menos 3 letras.</p></div>
+        <div class="campo"><label for="r-emoji">Emoji (se usa si no hay foto)</label><input type="text" id="r-emoji" maxlength="4" placeholder="🍲"></div>
+      </div>
+      <div class="campo"><label for="r-desc">Descripción breve</label><input type="text" id="r-desc" maxlength="160"></div>
+      <div class="triple">
+        <div class="campo"><label for="r-cat">Categoría</label><select id="r-cat"></select></div>
+        <div class="campo"><label for="r-sub">Subcategoría</label><input type="text" id="r-sub" list="subs-lista" maxlength="40"><datalist id="subs-lista"></datalist><p class="error">Elegí o escribí una subcategoría.</p></div>
+        <div class="campo"><label for="r-nivel">Dificultad</label><select id="r-nivel"></select></div>
+      </div>
+      <div class="triple">
+        <div class="campo"><label for="r-prep">Preparación (min)</label><input type="number" id="r-prep" min="0" value="0"></div>
+        <div class="campo"><label for="r-coccion">Cocción (min)</label><input type="number" id="r-coccion" min="0" value="0"></div>
+        <div class="campo"><label for="r-reposo">Reposo o frío (min)</label><input type="number" id="r-reposo" min="0" value="0"></div>
+      </div>
+      <div class="triple">
+        <div class="campo"><label for="r-porciones">Rinde</label><input type="number" id="r-porciones" min="1" value="4"><p class="error">Indicá cuánto rinde.</p></div>
+        <div class="campo"><label for="r-unidad">Unidad</label><input type="text" id="r-unidad" value="porciones" maxlength="20"></div>
+        <div class="campo"><label for="r-imagen">Foto (opcional)</label><input type="text" id="r-imagen" placeholder="images/mi-plato.jpg"><p class="ayuda">Guardá la foto en la carpeta images del repositorio.</p></div>
+      </div>
+      <fieldset class="filtro"><legend>Etiquetas</legend><div class="opciones" id="r-tags"></div></fieldset>
+      <fieldset class="filtro"><legend>Ocasión</legend><div class="opciones" id="r-ocasion"></div></fieldset>
+      <label class="opcion"><input type="checkbox" id="r-alcohol"><span>Lleva alcohol (sección 18+, solo cócteles)</span></label>
+      <div class="campo"><label for="r-ing">Ingredientes, uno por línea</label><textarea id="r-ing" rows="8" placeholder="## Masa&#10;500 g harina 0000&#10;3 huevos&#10;sal - a gusto&#10;100 g nueces - opcional"></textarea>
+        <p class="ayuda">Formato: cantidad, unidad (g, kg, ml, l, cda, cdita, taza, pizca, cm) y nombre. Después de “ - ” va una nota. Una línea con “## ” abre un grupo.</p><p class="error">Cargá al menos un ingrediente.</p></div>
+      <div class="campo"><label for="r-pasos">Pasos, uno por línea</label><textarea id="r-pasos" rows="8" placeholder="Batí los huevos con el azúcar. | 5&#10;Horneá a 180 °C. | 40 | Está listo cuando el palillo sale seco."></textarea>
+        <p class="ayuda">Formato: texto | minutos (opcional, activa el temporizador) | consejo (opcional).</p><p class="error">Cargá al menos un paso.</p></div>
+      <div class="doble">
+        <div class="campo"><label for="r-uten">Utensilios, uno por línea</label><textarea id="r-uten" rows="4"></textarea></div>
+        <div class="campo"><label for="r-consejos">Consejos, uno por línea</label><textarea id="r-consejos" rows="4"></textarea></div>
+      </div>
+      <div class="doble">
+        <div class="campo"><label for="r-sust">Sustituciones, una por línea</label><textarea id="r-sust" rows="4"></textarea></div>
+        <div class="campo"><label for="r-errores">Errores frecuentes, uno por línea</label><textarea id="r-errores" rows="4"></textarea></div>
+      </div>
+      <div class="doble">
+        <div class="campo"><label for="r-cons">Conservación</label><textarea id="r-cons" rows="3"></textarea></div>
+        <div class="campo"><label for="r-seg">Seguridad alimentaria</label><textarea id="r-seg" rows="3"></textarea></div>
+      </div>
+      <div style="display:flex;gap:.6rem"><button class="btn btn-primario" type="submit">Guardar receta</button><button class="btn btn-secundario" type="button" id="cancelar">Cancelar</button></div>
+    </form>
+  </div>
+</div>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

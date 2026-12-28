@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recetas por nivel · Sabor en Casa</title>
+  <meta name="description" content="Recetas fáciles, intermedias y difíciles.">
+  <meta name="theme-color" content="#253B2E">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main id="principal">
+
+<noscript><div class="contenedor seccion"><p>Para usar Sabor en Casa necesitás tener JavaScript activado en el navegador.</p></div></noscript>
+<section class="cabecera-pagina"><div class="contenedor">
+  <nav class="migas" aria-label="Ubicación"><a href="index.html">Inicio</a> › Por nivel</nav>
+  <h1>Recetas fáciles y difíciles</h1>
+  <p>La dificultad refleja la complejidad real de cada receta, no solo cuánto tarda. Por eso el nivel y el tiempo total se muestran por separado.</p>
+</div></section>
+<div class="contenedor seccion" id="por-nivel"></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const S = window.Sabor, todas = S.todas().filter(r => !r.alcohol || S.mayorDeEdad());
+  S.qs('#por-nivel').innerHTML = Object.entries(S.NIVELES).map(([k, n]) => {
+    const rs = todas.filter(r => r.nivel === k).sort((a, b) => S.total(a) - S.total(b));
+    return '<section class="seccion" style="padding-top:0" aria-labelledby="n-' + k + '">' +
+      '<div class="seccion-titulo"><div><p class="sobretitulo">' + '●'.repeat(n.orden) + '○'.repeat(3 - n.orden) + '</p><h2 id="n-' + k + '">' + n.nombre + '</h2><p class="pequeno" style="margin:0">' + n.desc + '</p></div>' +
+      '<a href="recetas.html?nivel=' + k + '">Filtrar ' + n.nombre.toLowerCase() + 's →</a></div>' +
+      '<div class="grilla">' + rs.map(S.tarjeta).join('') + '</div></section>';
+  }).join('');
+});
+</script>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

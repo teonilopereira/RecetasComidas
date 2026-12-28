@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favoritos y perfil · Sabor en Casa</title>
+  <meta name="description" content="Tus recetas guardadas, lista de compras, historial y preferencias.">
+  <meta name="theme-color" content="#253B2E">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main id="principal">
+
+<noscript><div class="contenedor seccion"><p>Para usar Sabor en Casa necesitás tener JavaScript activado en el navegador.</p></div></noscript>
+<section class="cabecera-pagina"><div class="contenedor">
+  <nav class="migas" aria-label="Ubicación"><a href="index.html">Inicio</a> › Favoritos y perfil</nav>
+  <h1 id="saludo">Tu espacio en la cocina</h1>
+  <p>Todo lo que guardás acá queda en este navegador. Podés hacer una copia desde Preferencias para pasarla a otro dispositivo.</p>
+</div></section>
+<div class="contenedor seccion">
+  <div class="pestanas" role="tablist" aria-label="Secciones">
+    <button role="tab" id="tab-favs" aria-controls="favs">♥ Favoritos (<span id="n-favs">0</span>)</button>
+    <button role="tab" id="tab-compras" aria-controls="compras">🛒 Lista de compras (<span id="n-lista">0</span>)</button>
+    <button role="tab" id="tab-historial" aria-controls="historial">🕘 Historial y notas</button>
+    <button role="tab" id="tab-perfil" aria-controls="perfil">⚙️ Preferencias</button>
+  </div>
+
+  <section role="tabpanel" id="favs" aria-labelledby="tab-favs"><div class="grilla" id="grilla-favs"></div></section>
+
+  <section role="tabpanel" id="compras" aria-labelledby="tab-compras" hidden>
+    <div class="panel">
+      <form id="form-item" class="ingresar" style="margin-bottom:1rem">
+        <label for="nuevo-item" class="visualmente-oculto">Agregar a la lista</label>
+        <input type="text" id="nuevo-item" placeholder="Agregar algo a mano, por ejemplo: pan">
+        <button class="btn btn-primario" type="submit">Agregar</button>
+      </form>
+      <ul class="lista-compras" id="items"></ul>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn btn-chico btn-secundario" id="copiar-lista" type="button">Copiar lista</button>
+        <button class="btn btn-chico btn-secundario" id="borrar-hechos" type="button">Quitar lo comprado</button>
+        <button class="btn btn-chico btn-peligro" id="vaciar-lista" type="button">Vaciar lista</button>
+      </div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="historial" aria-labelledby="tab-historial" hidden>
+    <div class="columnas-3" style="grid-template-columns:1fr 1fr">
+      <div class="panel"><h2>Vistas recientes</h2><ul class="historial" id="hist" style="list-style:none;padding:0"></ul><button class="btn btn-chico btn-secundario" id="borrar-hist" type="button" style="margin-top:1rem">Borrar historial</button></div>
+      <div class="panel"><h2>Mis notas y valoraciones</h2><ul class="historial" id="notas" style="list-style:none;padding:0"></ul></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="perfil" aria-labelledby="tab-perfil" hidden>
+    <div class="panel" style="max-width:640px">
+      <h2>Preferencias</h2>
+      <form id="form-perfil" class="formulario">
+        <div class="campo"><label for="p-nombre">¿Cómo te llamamos?</label><input type="text" id="p-nombre" maxlength="40"></div>
+        <div class="campo"><label for="p-nivel">Tu nivel en la cocina</label>
+          <select id="p-nivel"><option value="">Prefiero no decir</option><option value="facil">Recién empiezo</option><option value="intermedia">Me defiendo</option><option value="dificil">Me animo a todo</option></select></div>
+        <div class="campo"><label for="p-evitar">Ingredientes que preferís evitar</label><input type="text" id="p-evitar" placeholder="Ej.: nueces, picante"><p class="ayuda">Solo como recordatorio para vos.</p></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-primario" type="submit">Guardar</button><a class="btn btn-secundario" id="ir-pref" href="recetas.html" hidden>Ver recetas de mi nivel</a></div>
+      </form>
+      <h3 class="mini-titulo" style="margin-top:2rem">Copia de tus datos</h3>
+      <p class="pequeno">Descargá tus favoritos, listas, notas y recetas propias en un archivo, y cargalo en otro navegador para seguir donde estabas.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-chico btn-secundario" id="exportar" type="button">Descargar copia</button>
+        <label class="btn btn-chico btn-secundario">Cargar copia<input type="file" id="importar" accept="application/json" hidden></label>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/favoritos.js"></script>
+</body>
+</html>

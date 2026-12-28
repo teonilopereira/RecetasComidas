@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cociná con lo que tenés · Sabor en Casa</title>
+  <meta name="description" content="Ingresá los ingredientes que tenés y encontrá recetas compatibles.">
+  <meta name="theme-color" content="#253B2E">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main id="principal">
+
+<noscript><div class="contenedor seccion"><p>Para usar Sabor en Casa necesitás tener JavaScript activado en el navegador.</p></div></noscript>
+<section class="cabecera-pagina"><div class="contenedor">
+  <nav class="migas" aria-label="Ubicación"><a href="index.html">Inicio</a> › Cociná con lo que tenés</nav>
+  <h1>Cociná con lo que tenés</h1>
+  <p>Sumá lo que hay en tu heladera y en la alacena. Te mostramos qué podés preparar ya y qué recetas necesitan alguna compra.</p>
+</div></section>
+<div class="contenedor seccion">
+  <div class="panel">
+    <form id="form-ing" class="ingresar">
+      <label for="ing" class="visualmente-oculto">Ingrediente</label>
+      <input type="text" id="ing" placeholder="Escribí un ingrediente y apretá Enter (podés separar varios con comas)" autocomplete="off">
+      <button class="btn btn-primario" type="submit">Sumar</button>
+    </form>
+    <div class="fichas-ing" id="fichas" aria-live="polite"></div>
+    <div class="sugeridos" id="sugeridos" aria-label="Ingredientes sugeridos"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1rem;flex-wrap:wrap">
+      <label class="opcion"><input type="checkbox" id="basicos" checked><span>Ya tengo sal, pimienta, aceite, agua, azúcar y hielo</span></label>
+      <button class="btn btn-chico btn-secundario" id="vaciar" type="button">Vaciar</button>
+    </div>
+  </div>
+  <section class="seccion" style="padding-bottom:1rem"><div class="seccion-titulo"><h2>Podés hacer ahora (<span id="cant-todo">0</span>)</h2></div><div class="grilla" id="res-todo"></div></section>
+  <section class="seccion" style="padding-top:1rem"><div class="seccion-titulo"><h2>Con alguna compra extra (<span id="cant-faltan">0</span>)</h2></div><div class="grilla" id="res-faltan"></div></section>
+  <p class="pequeno">Los resultados comparan nombres de ingredientes. Si tenés alguna restricción alimentaria, revisá cada ingrediente y su etiqueta antes de cocinar.</p>
+</div>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/con-lo-que-tenes.js"></script>
+</body>
+</html>
