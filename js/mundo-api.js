@@ -387,14 +387,18 @@
   function tarjetaExterna(it) {
     const fav = S.favs.tiene(it.id);
     const cat = S.CATS[it.cat] || S.CATS.cocina;
+    const ilus = '<span class="foto-emoji" aria-hidden="true">' + cat.emoji + '</span>';
     return '<article class="tarjeta">' +
       '<a class="tarjeta-link" href="receta.html?id=' + encodeURIComponent(it.id) + '">' +
-        (it.imagen ? '<div class="foto foto-' + it.cat + '"><img src="' + S.esc(it.imagen) + '" alt="" loading="lazy"></div>' : '<div class="foto foto-' + it.cat + '"><span class="foto-emoji" aria-hidden="true">' + cat.emoji + '</span></div>') +
+        '<div class="tarjeta-media"><div class="foto foto-' + it.cat + (it.imagen ? ' con-foto' : '') + '">' + (it.imagen ? '<img src="' + S.esc(it.imagen) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '') + ilus + '</div>' +
+          '<div class="tarjeta-sobre"><span class="chip chip-vidrio">' + S.esc(it.fuente) + '</span>' + (it.alcohol ? '<span class="chip chip-18">18+</span>' : '') + '</div>' +
+          (it.faltan ? '<span class="tarjeta-tiempo">' + (it.faltan.length ? 'Faltan ' + it.faltan.length : '✓ Tenés todo') + '</span>' : '') +
+        '</div>' +
         '<div class="tarjeta-cuerpo">' +
-          '<div class="tarjeta-meta"><span class="chip chip-tag">' + S.esc(it.fuente) + '</span>' + (it.alcohol ? '<span class="chip chip-18">18+</span>' : '') + (it.sub ? '<span class="chip chip-tag">' + S.esc(it.sub) + '</span>' : '') + '</div>' +
+          '<p class="tarjeta-cat">' + cat.nombre + (it.sub ? ' · ' + S.esc(it.sub) : ' del mundo') + '</p>' +
           '<h3>' + S.esc(it.titulo || it.tituloEn) + '</h3>' +
-          (it.titulo && it.titulo !== it.tituloEn ? '<p>' + S.esc(it.tituloEn) + '</p>' : '<p>' + cat.nombre + ' del mundo</p>') +
-          (it.faltan ? '<div class="tarjeta-datos"><span>✓ Usa ' + it.usados + '</span><span>' + (it.faltan.length ? 'Faltan ' + it.faltan.length : 'Tenés todo') + '</span></div>' : '') +
+          (it.titulo && it.titulo !== it.tituloEn ? '<p>' + S.esc(it.tituloEn) + '</p>' : '') +
+          (it.faltan ? '<div class="tarjeta-datos"><span>✓ Usa ' + it.usados + ' de tus ingredientes</span></div>' : '') +
         '</div>' +
       '</a>' +
       '<button class="btn-fav' + (fav ? ' activo' : '') + '" data-fav="' + S.esc(it.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Quitar de favoritos' : 'Guardar en favoritos') + '">' + (fav ? '♥' : '♡') + '</button>' +

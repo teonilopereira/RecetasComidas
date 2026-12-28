@@ -50,7 +50,7 @@ La clave de Spoonacular se carga en **Favoritos → Preferencias** y queda solo 
 
 - **Desde el Panel** (`admin.html`): cargás la receta en un formulario y queda en tu navegador.
 - **En el código**: sumá un objeto a `js/data.js`. Arriba del archivo está explicado cada campo.
-- **Fotos**: guardalas en `images/` y poné la ruta en el campo `imagen` (por ejemplo `images/locro.jpg`). Si no hay foto, se muestra una ilustración con el emoji de la receta.
+- **Fotos**: las 30 recetas de base muestran la foto del artículo de Wikipedia de cada plato (imágenes libres de Wikimedia Commons, con el crédito en la ficha). La lista de artículos está en `js/fotos.js`. Para usar una foto tuya, guardala en `images/` y poné la ruta en el campo `imagen` (por ejemplo `images/locro.jpg`): esa tiene prioridad. Si no hay foto, se ve una ilustración con el emoji de la receta.
 
 ## Estructura
 
@@ -59,6 +59,7 @@ index.html, recetas.html, … páginas
 css/estilos.css           estilos y diseño adaptable
 js/data.js                las 30 recetas de base
 js/app.js                 encabezado, pie, tarjetas, favoritos, 18+ y utilidades
+js/fotos.js               fotos de Wikipedia para las recetas de base
 js/mundo-api.js           conexión con TheMealDB, TheCocktailDB, Spoonacular y la traducción
 js/*.js                   la lógica de cada página
 images/                   tus fotos

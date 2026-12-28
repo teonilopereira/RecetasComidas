@@ -132,21 +132,27 @@
   /* ---------- tarjetas ---------- */
   function imagenHTML(r, clase) {
     const cls = 'foto foto-' + r.cat + (clase ? ' ' + clase : '');
-    if (r.imagen) return '<div class="' + cls + '"><img src="' + esc(r.imagen) + '" alt="' + esc(r.titulo) + '" loading="lazy"></div>';
-    return '<div class="' + cls + '" role="img" aria-label="' + esc(r.titulo) + '"><span class="foto-emoji" aria-hidden="true">' + esc(r.emoji || CATS[r.cat].emoji) + '</span></div>';
+    const src = r.imagen || (window.Sabor && window.Sabor.Fotos && window.Sabor.Fotos.de(r.id) || {}).src;
+    const ilus = '<span class="foto-emoji" aria-hidden="true">' + esc(r.emoji || CATS[r.cat].emoji) + '</span>';
+    if (src) return '<div class="' + cls + ' con-foto">' + '<img src="' + esc(src) + '" alt="' + esc(r.titulo) + '" loading="lazy" decoding="async" onerror="this.remove()">' + ilus + '</div>';
+    return '<div class="' + cls + '" role="img" aria-label="' + esc(r.titulo) + '"' + (r.externa ? '' : ' data-foto-id="' + esc(r.id) + '"') + '>' + ilus + '</div>';
   }
   function tarjeta(r) {
     const fav = favs.tiene(r.id);
+    const t = total(r);
     return '<article class="tarjeta">' +
       '<a class="tarjeta-link" href="receta.html?id=' + encodeURIComponent(r.id) + '">' +
-        imagenHTML(r) +
-        '<div class="tarjeta-cuerpo">' +
-          '<div class="tarjeta-meta"><span class="chip chip-' + r.nivel + '">' + NIVELES[r.nivel].nombre + '</span>' +
+        '<div class="tarjeta-media">' + imagenHTML(r) +
+          '<div class="tarjeta-sobre"><span class="chip chip-' + r.nivel + '">' + NIVELES[r.nivel].nombre + '</span>' +
             (r.alcohol ? '<span class="chip chip-18">18+</span>' : '') +
-            (r.nueva ? '<span class="chip chip-nueva">Nueva</span>' : '') + (r.externa ? '<span class="chip chip-tag">' + esc(r.fuente) + '</span>' : '') + '</div>' +
+            (r.nueva ? '<span class="chip chip-nueva">Nueva</span>' : '') + '</div>' +
+          '<span class="tarjeta-tiempo">⏱ ' + (t ? minutos(t) + (r.tiempoEstimado ? ' aprox.' : '') : 'Sin dato') + '</span>' +
+        '</div>' +
+        '<div class="tarjeta-cuerpo">' +
+          '<p class="tarjeta-cat">' + esc(r.externa ? r.fuente : CATS[r.cat].nombre) + ' · ' + esc(r.sub) + '</p>' +
           '<h3>' + esc(r.titulo) + '</h3>' +
           '<p>' + esc(r.desc || '') + '</p>' +
-          '<div class="tarjeta-datos"><span title="Tiempo total">⏱ ' + (total(r) ? minutos(total(r)) + (r.tiempoEstimado ? ' aprox.' : '') : 'Sin dato') + '</span><span>🍽 ' + r.porciones + ' ' + esc(r.unidad) + '</span></div>' +
+          '<div class="tarjeta-datos"><span>🍽 ' + r.porciones + ' ' + esc(r.unidad) + '</span><span>' + r.ingredientes.length + ' ingredientes</span></div>' +
         '</div>' +
       '</a>' +
       '<button class="btn-fav' + (fav ? ' activo' : '') + '" data-fav="' + esc(r.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Quitar de favoritos' : 'Guardar en favoritos') + '">' + (fav ? '♥' : '♡') + '</button>' +
@@ -235,7 +241,20 @@
     document.body.appendChild(f);
   }
 
-  document.addEventListener('DOMContentLoaded', () => { encabezado(); pie(); });
+  /* aparición suave de secciones y tarjetas */
+  function animar() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    const marcar = () => qsa('.tarjeta:not(.anim), .panel:not(.anim), .categoria:not(.anim), .nivel-caja:not(.anim), .banda:not(.anim)').forEach(el => { el.classList.add('anim'); io.observe(el); });
+    marcar();
+    new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    encabezado(); pie(); animar();
+    const h = qs('.encabezado');
+    const sc = () => h && h.classList.toggle('con-sombra', scrollY > 10);
+    addEventListener('scroll', sc, { passive: true }); sc();
+  });
 
   window.Sabor = { CATS, NIVELES, TAGS, OCASIONES, store, norm, esc, qs, qsa, param, minutos, total, activo, todas, porId, esExterna, urlSegura, prepararReceta,
     formatoCantidad, textoIngrediente, textoPlano, favs, registrarVista, agregarALista, tarjeta, imagenHTML, aviso, pedirEdad, mayorDeEdad };

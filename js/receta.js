@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
             '<button class="btn btn-secundario" onclick="window.print()">🖨 Imprimir</button>' +
           '</div>' +
         '</div>' +
-        S.imagenHTML(r.imagenGrande ? Object.assign({}, r, { imagen: r.imagenGrande }) : r, 'foto-grande') +
+        '<figure class="ficha-foto">' + S.imagenHTML(r.imagenGrande ? Object.assign({}, r, { imagen: r.imagenGrande }) : r, 'foto-grande') +
+        '<figcaption class="credito-foto" id="credito-foto"></figcaption></figure>' +
       '</section>' +
 
       '<div class="ficha-cuerpo">' +
@@ -100,6 +101,14 @@ document.addEventListener('DOMContentLoaded', () => {
       '</div>';
 
     if (r.externa) eventosFuente();
+    // crédito de la foto
+    const credito = () => {
+      const c = S.qs('#credito-foto'); if (!c) return;
+      if (r.externa && r.imagen) c.textContent = 'Foto: ' + r.fuente;
+      else if (!r.imagen && S.Fotos && S.Fotos.de(r.id)) { const f = S.Fotos.de(r.id); c.innerHTML = 'Foto ilustrativa de <a href="' + S.esc(f.pagina) + '" target="_blank" rel="noopener noreferrer">Wikipedia</a>'; }
+    };
+    credito();
+    if (S.Fotos) S.Fotos.cargar().then(() => { S.Fotos.aplicar(); credito(); }).catch(() => {});
 
     // ingredientes con ajuste de porciones
     const checks = new Set();
